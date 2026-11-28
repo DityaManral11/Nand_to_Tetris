@@ -1,0 +1,18 @@
+
+LAB 4 - ALU FLAGS
+
+1. ZERO FLAG (ZR)
+The Zero flag becomes 1 when the ALU result is zero.
+
+2. NEGATIVE FLAG (NG)
+The Negative flag becomes 1 when the ALU result
+is negative.
+
+3. CONDITIONAL JUMP
+JEQ: Jump if result is zero.
+JLT: Jump if result is less than zero.
+JGT: Jump if result is greater than zero.
+
+CONCLUSION:
+The ALU flags help the CPU make decisions
+using conditional jump instructions.

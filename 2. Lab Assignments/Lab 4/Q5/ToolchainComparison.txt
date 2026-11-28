@@ -1,0 +1,67 @@
+TASK 5: COMPARISON OF HACK ASSEMBLER AND REAL TOOLCHAIN
+
+1. HACK ASSEMBLER TOOLCHAIN
+
+The Hack assembler converts Hack Assembly Language (.asm) into
+16-bit binary machine instructions (.hack).
+
+Steps:
+1. The programmer writes instructions in Hack Assembly Language.
+2. The assembler reads A-instructions and C-instructions.
+3. It resolves labels and symbols.
+4. It converts instructions into 16-bit binary code.
+5. The output is a .hack machine code file.
+
+Example:
+
+Hack Assembly:
+@2
+D=A
+
+Binary Output:
+0000000000000010
+1110110000010000
+
+The Hack assembler directly generates machine code. In the
+standard Nand2Tetris workflow, a separate linker is not required.
+
+
+2. REAL C TOOLCHAIN
+
+A real C toolchain converts a C source program into an executable.
+
+Steps:
+
+1. The programmer writes a C program (.c).
+2. The compiler translates C code into assembly code (.s).
+3. The assembler converts assembly code into an object file (.o).
+4. The linker combines object files and required libraries.
+5. The linker resolves external symbols and generates an executable.
+6. The loader loads the executable into memory for execution.
+
+
+3. DIFFERENCES
+
+Hack Assembler:
+- Input: Hack Assembly (.asm)
+- Output: 16-bit machine code (.hack)
+- Direct conversion from assembly to binary.
+- Simple symbol and label resolution.
+- No separate linker or operating-system loader in the
+  standard Nand2Tetris workflow.
+
+Real C Toolchain:
+- Input: C source code (.c)
+- Output: Executable program
+- Uses compiler, assembler, linker and loader.
+- Supports multiple source files and libraries.
+- Linker resolves references between different object files.
+- Loader prepares the program in memory for execution.
+
+
+CONCLUSION:
+
+The Hack assembler is a simple tool that converts assembly
+instructions directly into binary machine code. A real C
+toolchain has multiple stages because it supports compilation,
+separate object files, libraries, linking and program loading.

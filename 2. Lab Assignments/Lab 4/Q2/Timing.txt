@@ -1,0 +1,62 @@
+QUESTION 2:
+FETCH DECODE EXECUTE TIMING ANALYSIS
+
+Program: InstructionCycle.asm
+
+Instruction 1: @7
+
+Fetch:
+The instruction is fetched from ROM.
+
+Decode:
+The CPU identifies it as an A-instruction.
+
+Execute:
+The constant 7 is loaded into the A register.
+
+Instruction cycle: 1
+
+
+Instruction 2: D=A
+
+Fetch:
+The instruction is fetched from ROM.
+
+Decode:
+The CPU identifies the destination as D
+and the ALU operation as A.
+
+Execute:
+The value of A is transferred into D.
+
+Instruction cycle: 2
+
+
+Instruction 3: @3
+
+Fetch:
+The instruction is fetched from ROM.
+
+Decode:
+The CPU identifies it as an A-instruction.
+
+Execute:
+The constant 3 is loaded into A.
+
+Instruction cycle: 3
+
+
+OBSERVATION:
+
+The Hack CPU processes each instruction
+through fetch, decode and execute logic.
+
+In the standard Hack CPU, these are not three
+independent clock cycles. They take place
+within one instruction cycle.
+
+CONCLUSION:
+
+The program demonstrates the instruction
+processing sequence and the role of the
+program counter, A register and D register.

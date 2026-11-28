@@ -1,0 +1,41 @@
+
+LAB 4 - QUESTION 4
+STACK OPERATIONS AND MEMORY MAPPED I/O
+
+1. STACK OPERATIONS
+
+The stack follows the Last In First Out (LIFO)
+principle.
+
+PUSH:
+Adds a value to the top of the stack.
+
+POP:
+Removes the top value from the stack.
+
+SP:
+Stack Pointer stores the address of the next
+available stack location.
+
+2. MEMORY MAPPED I/O
+
+SCREEN:
+The screen memory starts at address 16384.
+
+KBD:
+The keyboard memory mapped register is
+located at address 24576.
+
+Screen writing:
+Writing a value to SCREEN memory changes
+the corresponding screen pixels.
+
+Keyboard reading:
+Reading KBD memory provides the keyboard
+input value.
+
+3. CONCLUSION
+
+Stack operations use RAM and the Stack Pointer.
+Memory mapped I/O allows the CPU to communicate
+with screen and keyboard using memory addresses.

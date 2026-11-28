@@ -1,0 +1,65 @@
+
+LAB 4 - TASK 1
+WAVEFORM ANALYSIS AND CONTROL SIGNALS
+
+Program: WaveformProgram.asm
+
+Clock Cycle 1:
+Instruction: @10
+Operation: Load constant 10 into A register.
+A = 10, D = 0, PC = 1
+
+Clock Cycle 2:
+Instruction: D=A
+Operation: Transfer A register value into D.
+A = 10, D = 10, PC = 2
+
+Clock Cycle 3:
+Instruction: @5
+Operation: Load constant 5 into A register.
+A = 5, D = 10, PC = 3
+
+Clock Cycle 4:
+Instruction: D=D+A
+Operation: ALU performs addition.
+A = 5, D = 15, PC = 4
+
+Clock Cycle 5:
+Instruction: @R0
+Operation: Select RAM address 0.
+A = 0, D = 15, PC = 5
+
+Clock Cycle 6:
+Instruction: M=D
+Operation: Write D register value into RAM[0].
+RAM[0] = 15, PC = 6
+
+Clock Cycle 7:
+Instruction: @3
+Operation: Load constant 3 into A.
+A = 3, D = 15, PC = 7
+
+Clock Cycle 8:
+Instruction: D=D-A
+Operation: ALU performs subtraction.
+D = 12, PC = 8
+
+Clock Cycle 9:
+Instruction: @R1
+Operation: Select RAM address 1.
+A = 1, D = 12, PC = 9
+
+Clock Cycle 10:
+Instruction: M=D
+Operation: Write D register value into RAM[1].
+RAM[1] = 12, PC = 10
+
+FINAL RESULT:
+RAM[0] = 15
+RAM[1] = 12
+D = 12
+
+CONCLUSION:
+The program demonstrates ALU addition,
+subtraction, register transfers and memory
+write operations.

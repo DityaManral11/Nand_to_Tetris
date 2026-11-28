@@ -1,0 +1,41 @@
+          HACK TOOLCHAIN
+
+     Hack Assembly (.asm)
+              |
+              v
+        HACK ASSEMBLER
+              |
+              v
+     16-bit Binary (.hack)
+
+
+          REAL C TOOLCHAIN
+
+        C Source Code (.c)
+              |
+              v
+           COMPILER
+              |
+              v
+      Assembly Code (.s)
+              |
+              v
+          ASSEMBLER
+              |
+              v
+      Object File (.o)
+              |
+              v
+           LINKER
+              |
+              v
+        Executable File
+              |
+              v
+            LOADER
+              |
+              v
+       Program in Memory
+              |
+              v
+          EXECUTION
