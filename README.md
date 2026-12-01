@@ -2,7 +2,7 @@
 
 **Student Name:** Ditya Manral  
 **Roll Number:** 2501010244  
-**Course:** The Elements of Computing Systems (NAND2Tetris)
+**Course:** Nand To Tetris (NTT)
 
 ## Project Overview
 This repository contains my NAND2Tetris Capstone Project, covering computer architecture, hardware design, assembly programming, and a custom interactive project.
