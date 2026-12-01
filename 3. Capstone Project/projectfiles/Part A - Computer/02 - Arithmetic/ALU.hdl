@@ -1,0 +1,51 @@
+CHIP ALU {
+    IN
+        x[16],
+        y[16],
+        zx,
+        nx,
+        zy,
+        ny,
+        f,
+        no;
+
+    OUT
+        out[16],
+        zr,
+        ng;
+
+    PARTS:
+    // Zero the x input
+    Mux16(a=x, b=false, sel=zx, out=x1);
+
+    // Negate x if required
+    Not16(in=x1, out=notX);
+    Mux16(a=x1, b=notX, sel=nx, out=x2);
+
+    // Zero the y input
+    Mux16(a=y, b=false, sel=zy, out=y1);
+
+    // Negate y if required
+    Not16(in=y1, out=notY);
+    Mux16(a=y1, b=notY, sel=ny, out=y2);
+
+    // AND and ADD operations
+    And16(a=x2, b=y2, out=andResult);
+    Add16(a=x2, b=y2, out=addResult);
+
+    // Select operation
+    Mux16(a=andResult, b=addResult, sel=f, out=result);
+
+    // Negate output if required
+    Not16(in=result, out=notResult);
+    Mux16(a=result, b=notResult, sel=no, out=out);
+
+    // Zero flag
+    Or8Way(in=out[0..7], out=orLow);
+    Or8Way(in=out[8..15], out=orHigh);
+    Or(a=orLow, b=orHigh, out=orAll);
+    Not(in=orAll, out=zr);
+
+    // Negative flag
+    And(a=out[15], b=true, out=ng);
+}

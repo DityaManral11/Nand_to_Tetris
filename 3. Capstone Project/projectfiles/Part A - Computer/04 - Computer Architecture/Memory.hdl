@@ -1,0 +1,60 @@
+CHIP Memory {
+    IN
+        in[16],
+        load,
+        address[15];
+
+    OUT out[16];
+
+    PARTS:
+    // Select RAM or Screen/Keyboard area
+    DMux(
+        in=load,
+        sel=address[14],
+        a=loadRAM,
+        b=loadOther
+    );
+
+    // Select Screen
+    Not(in=address[13], out=notAddress13);
+    And(
+        a=loadOther,
+        b=notAddress13,
+        out=loadScreen
+    );
+
+    // RAM
+    RAM16K(
+        in=in,
+        load=loadRAM,
+        address=address[0..13],
+        out=ramOut
+    );
+
+    // Screen
+    Screen(
+        in=in,
+        load=loadScreen,
+        address=address[0..12],
+        out=screenOut
+    );
+
+    // Keyboard
+    Keyboard(out=keyboardOut);
+
+    // Select Screen or Keyboard
+    Mux16(
+        a=screenOut,
+        b=keyboardOut,
+        sel=address[13],
+        out=otherOut
+    );
+
+    // Select RAM or other memory
+    Mux16(
+        a=ramOut,
+        b=otherOut,
+        sel=address[14],
+        out=out
+    );
+}
